@@ -1,42 +1,50 @@
 <?php
 
-namespace Pyz\Yves\CheckoutPage;
+namespace Pyz\Yves\CheckoutPage\Process\Steps;
 
 use Spryker\Shared\Kernel\Transfer\AbstractTransfer;
 use Spryker\Yves\StepEngine\Dependency\Step\StepWithBreadcrumbInterface;
+use SprykerShop\Yves\CheckoutPage\Dependency\Client\CheckoutPageToCalculationClientInterface;
 use SprykerShop\Yves\CheckoutPage\Process\Steps\AbstractBaseStep;
 
 class VoucherStep extends AbstractBaseStep implements StepWithBreadcrumbInterface
 {
-
-    /**
-     * @inheritDoc
-     */
-    public function requireInput(AbstractTransfer $dataTransfer)
-    {
-        // TODO: Implement requireInput() method.
+    public function __construct(
+        protected CheckoutPageToCalculationClientInterface $calculationClient,
+        $stepRoute,
+        $escapeRoute
+    ) {
+        parent::__construct($stepRoute, $escapeRoute);
     }
 
     /**
      * @inheritDoc
      */
-    public function postCondition(AbstractTransfer $dataTransfer)
+    public function requireInput(AbstractTransfer $dataTransfer): bool
     {
-        // TODO: Implement postCondition() method.
+        return true;
     }
 
-    public function getBreadcrumbItemTitle()
+    /**
+     * @inheritDoc
+     */
+    public function postCondition(AbstractTransfer $dataTransfer): bool
     {
-        // TODO: Implement getBreadcrumbItemTitle() method.
+        return true;
     }
 
-    public function isBreadcrumbItemEnabled(AbstractTransfer $dataTransfer)
+    public function getBreadcrumbItemTitle(): string
     {
-        // TODO: Implement isBreadcrumbItemEnabled() method.
+        return 'Voucher';
     }
 
-    public function isBreadcrumbItemHidden(AbstractTransfer $dataTransfer)
+    public function isBreadcrumbItemEnabled(AbstractTransfer $dataTransfer): bool
     {
-        // TODO: Implement isBreadcrumbItemHidden() method.
+        return $this->postCondition($dataTransfer);
+    }
+
+    public function isBreadcrumbItemHidden(AbstractTransfer $dataTransfer): bool
+    {
+        return !$this->requireInput($dataTransfer);
     }
 }

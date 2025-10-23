@@ -8,7 +8,7 @@ use SprykerShop\Yves\CheckoutPage\Plugin\Router\CheckoutPageRouteProviderPlugin 
 
 class CheckoutPageRouteProviderPlugin extends SprykerCheckoutPageRouteProviderPlugin
 {
-    protected const CHECKOUT_VOUCHER = 'check-voucher';
+    public const CHECKOUT_VOUCHER = 'check-voucher';
     public function addRoutes(RouteCollection $routeCollection): RouteCollection
     {
         $routeCollection = $this->addCheckoutIndexRoute($routeCollection);
