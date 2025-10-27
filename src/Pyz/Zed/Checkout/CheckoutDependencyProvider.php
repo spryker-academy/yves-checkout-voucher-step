@@ -5,7 +5,7 @@
  * For full license information, please view the LICENSE file that was distributed with this source code.
  */
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Pyz\Zed\Checkout;
 
@@ -67,7 +67,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return array<\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutPreConditionPluginInterface>
      */
-    protected function getCheckoutPreConditions(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutPreConditions(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new DisallowedQuoteCheckoutPreConditionPlugin(),
@@ -75,7 +76,7 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
             new CustomerAddressSalutationCheckoutPreConditionPlugin(),
             new ProductsAvailableCheckoutPreConditionPlugin(),
             new ProductBundleAvailabilityCheckoutPreConditionPlugin(),
-            new ShipmentCheckoutPreCheckPlugin(),
+            //   new ShipmentCheckoutPreCheckPlugin(),
             new ProductDiscontinuedCheckoutPreConditionPlugin(), #ProductDiscontinuedFeature
             new AmountAvailabilityCheckoutPreConditionPlugin(),
             new SalesOrderThresholdCheckoutPreConditionPlugin(), #SalesOrderThresholdFeature
@@ -95,7 +96,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return list<\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutPreConditionPluginInterface>
      */
-    protected function getCheckoutPreConditionsForOrderAmendment(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutPreConditionsForOrderAmendment(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new DisallowedQuoteCheckoutPreConditionPlugin(),
@@ -124,7 +126,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return array<\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutDoSaveOrderInterface>|array<\Spryker\Zed\Checkout\Dependency\Plugin\CheckoutSaveOrderInterface>
      */
-    protected function getCheckoutOrderSavers(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutOrderSavers(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new CustomerOrderSavePlugin(),
@@ -154,7 +157,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return list<\Spryker\Zed\Checkout\Dependency\Plugin\CheckoutSaveOrderInterface|\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutDoSaveOrderInterface>
      */
-    protected function getCheckoutOrderSaversForOrderAmendment(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutOrderSaversForOrderAmendment(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new CustomerOrderSavePlugin(),
@@ -187,7 +191,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return array<\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutPostSaveInterface>
      */
-    protected function getCheckoutPostHooks(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutPostHooks(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new CloseQuoteRequestCheckoutPostSaveHookPlugin(),
@@ -201,7 +206,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return list<\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutPostSaveInterface>
      */
-    protected function getCheckoutPostHooksForOrderAmendment(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutPostHooksForOrderAmendment(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new CloseQuoteRequestCheckoutPostSaveHookPlugin(),
@@ -215,7 +221,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return array<\Spryker\Zed\Checkout\Dependency\Plugin\CheckoutPreSaveHookInterface|\Spryker\Zed\Checkout\Dependency\Plugin\CheckoutPreSaveInterface|\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutPreSavePluginInterface>
      */
-    protected function getCheckoutPreSaveHooks(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutPreSaveHooks(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new DisallowQuoteCheckoutPreSavePlugin(),
@@ -228,7 +235,8 @@ class CheckoutDependencyProvider extends SprykerCheckoutDependencyProvider
      *
      * @return list<\Spryker\Zed\Checkout\Dependency\Plugin\CheckoutPreSaveHookInterface|\Spryker\Zed\Checkout\Dependency\Plugin\CheckoutPreSaveInterface|\Spryker\Zed\CheckoutExtension\Dependency\Plugin\CheckoutPreSavePluginInterface>
      */
-    protected function getCheckoutPreSaveHooksForOrderAmendment(Container $container): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
+    protected function getCheckoutPreSaveHooksForOrderAmendment(Container $container
+    ): array // phpcs:ignore SlevomatCodingStandard.Functions.UnusedParameter
     {
         return [
             new DisallowQuoteCheckoutPreSavePlugin(),

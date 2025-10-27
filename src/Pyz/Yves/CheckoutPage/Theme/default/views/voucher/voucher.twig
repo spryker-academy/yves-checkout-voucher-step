@@ -1,10 +1,19 @@
 {% extends template('page-layout-checkout', 'CheckoutPage') %}
 {% define data = {
     backUrl: '',
+    breadcrumbs:'',
     forms:{
         voucher:[]
     }
 } %}
 {% block content %}
     <h1> Hello from the Voucher step</h1>
+{% endblock %}
+{% block breadcrumbs %}
+    {% include view('cart-checkout-breadcrumb', 'CheckoutWidget') with {
+        data: {
+            isCartPage: false,
+            checkoutBreadcrumbs: data.breadcrumbs
+        }
+    } only %}
 {% endblock %}

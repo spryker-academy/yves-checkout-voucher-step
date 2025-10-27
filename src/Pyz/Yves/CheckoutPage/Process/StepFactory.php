@@ -15,8 +15,8 @@ class StepFactory extends SprykerStepFactory
             $this->createEntryStep(),
             $this->createCustomerStep(),
             $this->createAddressStep(),
-            $this->creatVoucherStep(),
             $this->createShipmentStep(),
+            $this->creatVoucherStep(),
             $this->createPaymentStep(),
             $this->createSummaryStep(),
             $this->createPlaceOrderStep(),
@@ -24,6 +24,7 @@ class StepFactory extends SprykerStepFactory
             $this->createErrorStep(),
         ];
     }
+
 
     public function creatVoucherStep(): VoucherStep
     {
