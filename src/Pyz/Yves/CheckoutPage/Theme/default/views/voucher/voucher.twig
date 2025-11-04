@@ -1,19 +1,33 @@
 {% extends template('page-layout-checkout', 'CheckoutPage') %}
 {% define data = {
-    backUrl: '',
-    breadcrumbs:'',
+    backUrl: _view.previousStepUrl,
     forms:{
-        voucher:[]
-    }
+        voucher:_view.voucher_form
+    },
+    title : 'Voucher' | trans
 } %}
 {% block content %}
-    <h1> Hello from the Voucher step</h1>
-{% endblock %}
-{% block breadcrumbs %}
-    {% include view('cart-checkout-breadcrumb', 'CheckoutWidget') with {
+    {% embed molecule('form')  with {
+        class: 'box',
         data: {
-            isCartPage: false,
-            checkoutBreadcrumbs: data.breadcrumbs
+            form:data.forms.voucher,
+            options:{
+                attr:{
+                    id:'voucher-form'
+                }
+            },
+            submit: {
+                enable: true,
+                text: 'checkout.step.payment' | trans
+            },
+            cancel: {
+                enable: true,
+                url:data.backUrl,
+                text: 'general.back.button' | trans
+            }
         }
+
     } only %}
+        
+    {% endembed %}
 {% endblock %}
